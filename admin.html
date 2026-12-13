@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Painel de Gestão</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="admin-header">
+    <div class="brand">
+        <span class="brand-icon" id="admBrandSymbol">V</span>
+        <div>
+            <strong id="admBrandTitle">VIEIRA TECH</strong>
+            <small>Painel Administrativo</small>
+        </div>
+    </div>
+    <div class="header-right">
+        <a href="index.html" class="btn-ghost">Ver Site ↗</a>
+        <button type="button" id="adminLogoutBtn" class="btn-danger">Sair</button>
+    </div>
+</header>
+
+<section class="admin-gate" id="adminGate">
+    <form id="adminLoginForm" class="gate-card">
+        <span class="badge">ACESSO RESTRITO</span>
+        <h1>Entrar no Painel Admin</h1>
+        <p>Introduza o seu e-mail e senha de administrador.</p>
+
+        <label>E-mail do Administrador</label>
+        <input type="email" id="admEmailInput" placeholder="Seu e-mail" required>
+
+        <label>Senha</label>
+        <input type="password" id="admPassInput" placeholder="Sua senha" required>
+
+        <button type="submit" class="btn-primary full">Aceder ao Painel</button>
+    </form>
+</section>
+
+<div class="admin-shell" id="adminShell" style="display:none;">
+    <aside class="admin-sidebar">
+        <button type="button" class="nav-tab active" data-tab="dashboard">📊 Resumo</button>
+        <button type="button" class="nav-tab" data-tab="marca">🏷️ Nome e Símbolo</button>
+        <button type="button" class="nav-tab" data-tab="inicio">🚀 Início</button>
+        <button type="button" class="nav-tab" data-tab="banner">🎞️ Banner</button>
+        <button type="button" class="nav-tab" data-tab="servicos">🛠️ Serviços</button>
+        <button type="button" class="nav-tab" data-tab="projetos">🎬 Projetos em Grande</button>
+        <button type="button" class="nav-tab" data-tab="orcamento">💰 Orçamento</button>
+        <button type="button" class="nav-tab" data-tab="sobre">ℹ️ Sobre</button>
+        <button type="button" class="nav-tab" data-tab="contacto">📞 Contacto</button>
+        <button type="button" class="nav-tab" data-tab="pedidos">📦 Pedidos</button>
+        <button type="button" class="nav-tab" data-tab="clientes">👥 Clientes</button>
+        <button type="button" class="nav-tab" data-tab="conta">🔐 Conta Admin</button>
+    </aside>
+
+    <main class="admin-content">
+
+        <!-- ABA 1: RESUMO -->
+        <section class="tab-panel active" id="panel-dashboard">
+            <h2>Visão Geral</h2>
+            <p class="panel-sub">Resumo rápido do site, projetos, orçamentos e clientes.</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <strong id="admCountProjects">0</strong>
+                    <span>Projetos em Grande</span>
+                </div>
+                <div class="stat-card">
+                    <strong id="admCountClients">0</strong>
+                    <span>Clientes Cadastrados</span>
+                </div>
+                <div class="stat-card">
+                    <strong id="admCountOrders">0</strong>
+                    <span>Pedidos / Orçamentos</span>
+                </div>
+            </div>
+            <button type="button" id="resetDefaultBtn" class="btn-ghost">Restaurar Conteúdo Padrão</button>
+        </section>
+
+        <!-- ABA 2: NOME E SÍMBOLO DO SITE -->
+        <section class="tab-panel" id="panel-marca">
+            <h2>Aba Única — Nome e Símbolo do Site</h2>
+            <p class="panel-sub">Altere aqui o nome e o símbolo; actualiza em todo o site automaticamente.</p>
+            <form id="formBrand" class="admin-form">
+                <label>Símbolo do Site (ex: V, VT, ★)</label>
+                <input type="text" id="brandSymbolInput" maxlength="4" required>
+
+                <label>Primeira Parte do Nome do Site</label>
+                <input type="text" id="brandMainInput" required>
+
+                <label>Segunda Parte do Nome do Site (em destaque azul)</label>
+                <input type="text" id="brandAccentInput" required>
+
+                <label>Subtítulo da Página (Título da Aba)</label>
+                <input type="text" id="brandTaglineInput" required>
+
+                <button type="submit" class="btn-primary">Guardar Nome e Símbolo</button>
+            </form>
+        </section>
+
+        <!-- ABA 3: INÍCIO -->
+        <section class="tab-panel" id="panel-inicio">
+            <h2>Aba Única — Início (Hero)</h2>
+            <form id="formHero" class="admin-form">
+                <label>Tag Superior</label>
+                <input type="text" id="heroTagInput" required>
+
+                <label>Título — Linha 1</label>
+                <input type="text" id="heroLine1Input" required>
+
+                <label>Título — Linha 2</label>
+                <input type="text" id="heroLine2Input" required>
+
+                <label>Título em Destaque (Azul — use Enter para nova linha)</label>
+                <textarea id="heroHighlightInput" rows="2" required></textarea>
+
+                <label>Descrição Principal</label>
+                <textarea id="heroSubtitleInput" rows="3" required></textarea>
+
+                <div class="two-cols">
+                    <div>
+                        <label>Botão Principal</label>
+                        <input type="text" id="heroPrimaryInput" required>
+                    </div>
+                    <div>
+                        <label>Botão Secundário</label>
+                        <input type="text" id="heroSecondaryInput" required>
+                    </div>
+                </div>
+
+                <h3>Indicadores (3 blocos)</h3>
+                <div class="three-cols">
+                    <div>
+                        <label>Bloco 1 Valor</label>
+                        <input type="text" id="stat1Val" required>
+                        <label>Bloco 1 Legenda</label>
+                        <input type="text" id="stat1Lbl" required>
+                    </div>
+                    <div>
+                        <label>Bloco 2 Valor</label>
+                        <input type="text" id="stat2Val" required>
+                        <label>Bloco 2 Legenda</label>
+                        <input type="text" id="stat2Lbl" required>
+                    </div>
+                    <div>
+                        <label>Bloco 3 Valor</label>
+                        <input type="text" id="stat3Val" required>
+                        <label>Bloco 3 Legenda</label>
+                        <input type="text" id="stat3Lbl" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Guardar Início</button>
+            </form>
+        </section>
+
+        <!-- ABA 4: BANNER -->
+        <section class="tab-panel" id="panel-banner">
+            <h2>Aba Única — Banner Animado</h2>
+            <p class="panel-sub">Edite cada slide do banner independentemente.</p>
+            <div id="bannerEditorsContainer" class="cards-stack"></div>
+            <button type="button" id="saveBannerBtn" class="btn-primary">Guardar Banner</button>
+        </section>
+
+        <!-- ABA 5: SERVIÇOS -->
+        <section class="tab-panel" id="panel-servicos">
+            <h2>Aba Única — Serviços</h2>
+            <form id="addServiceForm" class="admin-form box-card">
+                <h3>Novo Serviço</h3>
+                <div class="two-cols">
+                    <div>
+                        <label>Ícone (ex: ⌘, ▣, ◈, ✳, ⚡)</label>
+                        <input type="text" id="newSrvIcon" value="⚡" required>
+                    </div>
+                    <div>
+                        <label>Nome do Serviço</label>
+                        <input type="text" id="newSrvTitle" placeholder="Ex: Consultoria TI" required>
+                    </div>
+                </div>
+                <label>Descrição</label>
+                <textarea id="newSrvDesc" rows="2" placeholder="Descrição curta do serviço" required></textarea>
+                <button type="submit" class="btn-primary">Adicionar Serviço</button>
+            </form>
+
+            <div id="servicesEditorsContainer" class="cards-stack"></div>
+        </section>
+
+        <!-- ABA 6: PROJETOS EM GRANDE (GALERIA DE IMAGEM OU VÍDEO) -->
+        <section class="tab-panel" id="panel-projetos">
+            <h2>Aba Única — Projetos em Grande</h2>
+            <p class="panel-sub">Selecione uma imagem ou vídeo da galeria do telemóvel para mostrar exemplos de projetos já feitos.</p>
+
+            <form id="addProjectForm" class="admin-form box-card">
+                <h3>Adicionar Exemplo de Projeto</h3>
+
+                <label>Nome / Título do Projeto</label>
+                <input type="text" id="newPrjTitle" placeholder="Ex: Sistema de Faturação e Stock" required>
+
+                <label>Categoria / Tipo</label>
+                <input type="text" id="newPrjCategory" placeholder="Ex: SISTEMA WEB / APP / WEBSITE" required>
+
+                <label>Descrição do Projeto</label>
+                <textarea id="newPrjDesc" rows="2" placeholder="Explique o que o projeto faz e o que resolve..." required></textarea>
+
+                <label>Escolher Imagem ou Vídeo da Galeria</label>
+                <input type="file" id="newPrjMediaFile" accept="image/*,video/*">
+                <small class="hint-left" id="selectedMediaInfo">Nenhum ficheiro selecionado (opcional).</small>
+
+                <button type="submit" class="btn-primary">Publicar Projeto em Grande</button>
+            </form>
+
+            <div id="projectsAdminList" class="cards-stack"></div>
+        </section>
+
+        <!-- ABA 7: ORÇAMENTO (TAREFAS / SERVIÇOS DO SITE) -->
+        <section class="tab-panel" id="panel-orcamento">
+            <h2>Aba Única — Orçamento</h2>
+            <p class="panel-sub">Cadastre as opções de orçamento das tarefas/serviços do site para o cliente escolher e enviar detalhes.</p>
+
+            <form id="addBudgetForm" class="admin-form box-card">
+                <h3>Nova Opção de Orçamento</h3>
+
+                <div class="two-cols">
+                    <div>
+                        <label>Nome da Tarefa / Orçamento</label>
+                        <input type="text" id="newBudTitle" placeholder="Ex: Orçamento de Loja Virtual" required>
+                    </div>
+                    <div>
+                        <label>Referência / Valor Estimado</label>
+                        <input type="text" id="newBudPrice" placeholder="Ex: A partir de 75.000 Kz" required>
+                    </div>
+                </div>
+
+                <label>O que está incluído / Detalhes</label>
+                <textarea id="newBudDetails" rows="2" placeholder="Descreva os itens ou etapas desta tarefa..." required></textarea>
+
+                <button type="submit" class="btn-primary">Adicionar Orçamento</button>
+            </form>
+
+            <div id="budgetsAdminList" class="cards-stack"></div>
+        </section>
+
+        <!-- ABA 8: SOBRE -->
+        <section class="tab-panel" id="panel-sobre">
+            <h2>Aba Única — Sobre</h2>
+            <form id="formAbout" class="admin-form">
+                <label>Título Superior</label>
+                <input type="text" id="aboutTopInput" required>
+
+                <label>Título em Destaque</label>
+                <input type="text" id="aboutHighInput" required>
+
+                <label>Texto Institucional</label>
+                <textarea id="aboutTextInput" rows="4" required></textarea>
+
+                <div class="three-cols">
+                    <div>
+                        <label>Símbolo</label>
+                        <input type="text" id="aboutSymbolInput" required>
+                    </div>
+                    <div>
+                        <label>Título da Caixa</label>
+                        <input type="text" id="aboutBoxTitleInput" required>
+                    </div>
+                    <div>
+                        <label>Texto da Caixa</label>
+                        <input type="text" id="aboutBoxTextInput" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Guardar Sobre</button>
+            </form>
+        </section>
+
+        <!-- ABA 9: CONTACTO -->
+        <section class="tab-panel" id="panel-contacto">
+            <h2>Aba Única — Contacto</h2>
+            <form id="formContact" class="admin-form">
+                <label>Título de Contacto</label>
+                <input type="text" id="contactTitleInput" required>
+
+                <label>Subtítulo</label>
+                <input type="text" id="contactSubInput" required>
+
+                <label>Número WhatsApp (com código do país, ex: 244923000000)</label>
+                <input type="text" id="contactWaInput" required>
+
+                <button type="submit" class="btn-primary">Guardar Contacto</button>
+            </form>
+        </section>
+
+        <!-- ABA 10: PEDIDOS -->
+        <section class="tab-panel" id="panel-pedidos">
+            <h2>Aba Única — Pedidos e Orçamentos Recebidos</h2>
+            <p class="panel-sub">Acompanhe e actualize o estado dos pedidos e orçamentos enviados.</p>
+            <div id="adminOrdersList" class="cards-stack"></div>
+        </section>
+
+        <!-- ABA 11: CLIENTES -->
+        <section class="tab-panel" id="panel-clientes">
+            <h2>Aba Única — Clientes</h2>
+            <p class="panel-sub">Lista de clientes registados na plataforma.</p>
+            <div id="adminClientsList" class="cards-stack"></div>
+        </section>
+
+        <!-- ABA 12: CONTA ADMIN -->
+        <section class="tab-panel" id="panel-conta">
+            <h2>Aba Única — Conta Admin</h2>
+            <form id="formAdminCreds" class="admin-form">
+                <label>E-mail Admin</label>
+                <input type="email" id="secAdminEmail" required>
+
+                <label>Senha Admin</label>
+                <input type="password" id="secAdminPass" minlength="4" required>
+
+                <button type="submit" class="btn-primary">Actualizar Credenciais</button>
+            </form>
+        </section>
+
+    </main>
+</div>
+
+<div class="toast" id="adminToast"></div>
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-client.js"></script>
+  
+<script src="admin.js"></script>
+</body>
+</html>
