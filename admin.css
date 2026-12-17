@@ -161,7 +161,7 @@ select:focus {
 
 .admin-shell {
     display: grid;
-    grid-template-columns: 225px 1fr;
+    grid-template-columns: 235px 1fr;
     min-height: calc(100vh - 70px);
 }
 
@@ -203,7 +203,7 @@ select:focus {
 
 .tab-panel {
     display: none;
-    max-width: 800px;
+    max-width: 820px;
 }
 
 .tab-panel.active {

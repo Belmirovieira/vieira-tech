@@ -20,7 +20,7 @@
         </div>
     </div>
     <div class="header-right">
-        <a href="index.html" class="btn-ghost">Ver Site ↗</a>
+        <a href="index.html" class="btn-ghost">Ver Site →</a>
         <button type="button" id="adminLogoutBtn" class="btn-danger">Sair</button>
     </div>
 </header>
@@ -46,8 +46,10 @@
         <button type="button" class="nav-tab active" data-tab="dashboard">📊 Resumo</button>
         <button type="button" class="nav-tab" data-tab="marca">🏷️ Nome e Símbolo</button>
         <button type="button" class="nav-tab" data-tab="inicio">🚀 Início</button>
+        <button type="button" class="nav-tab" data-tab="canais">🎠 Carrossel e Canais</button>
         <button type="button" class="nav-tab" data-tab="banner">🎞️ Banner</button>
         <button type="button" class="nav-tab" data-tab="servicos">🛠️ Serviços</button>
+        <button type="button" class="nav-tab" data-tab="solicitar-banner">📣 Banner Solicitação</button>
         <button type="button" class="nav-tab" data-tab="projetos">🎬 Projetos em Grande</button>
         <button type="button" class="nav-tab" data-tab="orcamento">💰 Orçamento</button>
         <button type="button" class="nav-tab" data-tab="sobre">ℹ️ Sobre</button>
@@ -62,7 +64,7 @@
         <!-- ABA 1: RESUMO -->
         <section class="tab-panel active" id="panel-dashboard">
             <h2>Visão Geral</h2>
-            <p class="panel-sub">Resumo rápido do site, projetos, orçamentos e clientes.</p>
+            <p class="panel-sub">Resumo rápido do site, canais, serviços, projetos, orçamentos e clientes na nuvem.</p>
             <div class="stats-grid">
                 <div class="stat-card">
                     <strong id="admCountProjects">0</strong>
@@ -82,10 +84,10 @@
 
         <!-- ABA 2: NOME E SÍMBOLO DO SITE -->
         <section class="tab-panel" id="panel-marca">
-            <h2>Aba Única — Nome e Símbolo do Site</h2>
-            <p class="panel-sub">Altere aqui o nome e o símbolo; actualiza em todo o site automaticamente.</p>
+            <h2>Nome e Símbolo do Site</h2>
+            <p class="panel-sub">Altere aqui o nome e o símbolo; atualiza na nuvem para todo o site.</p>
             <form id="formBrand" class="admin-form">
-                <label>Símbolo do Site (ex: V, VT, ★)</label>
+                <label>Símbolo do Site (ex: V, VT)</label>
                 <input type="text" id="brandSymbolInput" maxlength="4" required>
 
                 <label>Primeira Parte do Nome do Site</label>
@@ -103,21 +105,21 @@
 
         <!-- ABA 3: INÍCIO -->
         <section class="tab-panel" id="panel-inicio">
-            <h2>Aba Única — Início (Hero)</h2>
+            <h2>Início (Hero)</h2>
             <form id="formHero" class="admin-form">
                 <label>Tag Superior</label>
                 <input type="text" id="heroTagInput" required>
 
-                <label>Título — Linha 1</label>
+                <label>Título Principal (ex: Crie. Venda.)</label>
                 <input type="text" id="heroLine1Input" required>
 
-                <label>Título — Linha 2</label>
-                <input type="text" id="heroLine2Input" required>
+                <label>Linha Intermediária (opcional)</label>
+                <input type="text" id="heroLine2Input">
 
-                <label>Título em Destaque (Azul — use Enter para nova linha)</label>
+                <label>Título em Destaque Azul (ex: Cresça.)</label>
                 <textarea id="heroHighlightInput" rows="2" required></textarea>
 
-                <label>Descrição Principal</label>
+                <label>Texto Complementar / Descrição</label>
                 <textarea id="heroSubtitleInput" rows="3" required></textarea>
 
                 <div class="two-cols">
@@ -157,41 +159,177 @@
             </form>
         </section>
 
-        <!-- ABA 4: BANNER -->
+        <!-- ABA 4: CARROSSEL E CANAIS -->
+        <section class="tab-panel" id="panel-canais">
+            <h2>Carrossel Animado e Gestão de Canais / Cartões</h2>
+            <p class="panel-sub">Controle o carrossel da página principal e classifique os canais com as categorias oficiais.</p>
+
+            <form id="formCarouselSettings" class="admin-form box-card">
+                <h3>Configuração do Carrossel</h3>
+                <div class="three-cols">
+                    <div>
+                        <label>Estado do Carrossel</label>
+                        <select id="carouselActiveSelect">
+                            <option value="true">Ativo</option>
+                            <option value="false">Desativado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Velocidade (segundos por ciclo, 12-80)</label>
+                        <input type="number" id="carouselSpeedInput" min="12" max="80" required>
+                    </div>
+                    <div style="display:flex;align-items:flex-end;">
+                        <button type="submit" class="btn-primary full">Guardar Carrossel</button>
+                    </div>
+                </div>
+            </form>
+
+            <form id="addChannelForm" class="admin-form box-card">
+                <h3>Adicionar Novo Cartão / Canal</h3>
+                <div class="two-cols">
+                    <div>
+                        <label>Nome do Cartão / Canal</label>
+                        <input type="text" id="newChTitle" placeholder="Ex: Criar a Minha Loja" required>
+                    </div>
+                    <div>
+                        <label>Categoria do Canal</label>
+                        <select id="newChCategory" required>
+                            <option value="Canal interno">Canal interno</option>
+                            <option value="Parceiro externo">Parceiro externo</option>
+                            <option value="Venda existente">Venda existente</option>
+                            <option value="Aberto a vendedores">Aberto a vendedores</option>
+                            <option value="Criação de espaço">Criação de espaço</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="three-cols">
+                    <div>
+                        <label>Ícone (ex: ⌘, ▣, ◈, ✳, ⚡)</label>
+                        <input type="text" id="newChIcon" value="⚡">
+                    </div>
+                    <div>
+                        <label>URL de Imagem (opcional)</label>
+                        <input type="text" id="newChImageUrl" placeholder="https://...">
+                    </div>
+                    <div>
+                        <label>Link de Destino (ex: #orcamento)</label>
+                        <input type="text" id="newChLink" value="#orcamento" required>
+                    </div>
+                </div>
+
+                <label>Descrição Curta</label>
+                <textarea id="newChDesc" rows="2" placeholder="Descrição breve do cartão ou canal" required></textarea>
+
+                <div class="two-cols">
+                    <div>
+                        <label>Ordem de Apresentação</label>
+                        <input type="number" id="newChOrder" value="1" min="1" required>
+                    </div>
+                    <div>
+                        <label>Destaque</label>
+                        <select id="newChFeatured">
+                            <option value="false">Normal</option>
+                            <option value="true">Em Destaque</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Adicionar Cartão / Canal</button>
+            </form>
+
+            <div id="channelsAdminList" class="cards-stack"></div>
+        </section>
+
+        <!-- ABA 5: BANNER -->
         <section class="tab-panel" id="panel-banner">
-            <h2>Aba Única — Banner Animado</h2>
+            <h2>Banner Animado</h2>
             <p class="panel-sub">Edite cada slide do banner independentemente.</p>
             <div id="bannerEditorsContainer" class="cards-stack"></div>
             <button type="button" id="saveBannerBtn" class="btn-primary">Guardar Banner</button>
         </section>
 
-        <!-- ABA 5: SERVIÇOS -->
+        <!-- ABA 6: SERVIÇOS -->
         <section class="tab-panel" id="panel-servicos">
-            <h2>Aba Única — Serviços</h2>
+            <h2>Nossos Serviços e Oportunidades</h2>
+            <p class="panel-sub">Adicione, edite, ative/desative ou ordene os cartões da grelha de serviços e oportunidades.</p>
             <form id="addServiceForm" class="admin-form box-card">
-                <h3>Novo Serviço</h3>
+                <h3>Novo Serviço / Oportunidade</h3>
                 <div class="two-cols">
                     <div>
                         <label>Ícone (ex: ⌘, ▣, ◈, ✳, ⚡)</label>
                         <input type="text" id="newSrvIcon" value="⚡" required>
                     </div>
                     <div>
-                        <label>Nome do Serviço</label>
-                        <input type="text" id="newSrvTitle" placeholder="Ex: Consultoria TI" required>
+                        <label>Nome</label>
+                        <input type="text" id="newSrvTitle" placeholder="Ex: Desenvolvimento de Sites" required>
+                    </div>
+                </div>
+                <div class="two-cols">
+                    <div>
+                        <label>Link / Destino (ex: #orcamento ou #projetos)</label>
+                        <input type="text" id="newSrvLink" value="#orcamento" required>
+                    </div>
+                    <div>
+                        <label>Ordem</label>
+                        <input type="number" id="newSrvOrder" value="9" min="1" required>
                     </div>
                 </div>
                 <label>Descrição</label>
-                <textarea id="newSrvDesc" rows="2" placeholder="Descrição curta do serviço" required></textarea>
+                <textarea id="newSrvDesc" rows="2" placeholder="Descrição curta" required></textarea>
                 <button type="submit" class="btn-primary">Adicionar Serviço</button>
             </form>
 
             <div id="servicesEditorsContainer" class="cards-stack"></div>
         </section>
 
-        <!-- ABA 6: PROJETOS EM GRANDE (GALERIA DE IMAGEM OU VÍDEO) -->
+        <!-- ABA 7: BANNER SOLICITAÇÃO -->
+        <section class="tab-panel" id="panel-solicitar-banner">
+            <h2>Banner — Solicite um Serviço Agora!</h2>
+            <p class="panel-sub">Personalize o título, descrição, exemplos, botão e destino do banner de solicitação.</p>
+            <form id="formRequestBanner" class="admin-form">
+                <div class="two-cols">
+                    <div>
+                        <label>Estado do Banner</label>
+                        <select id="reqBannerActiveSelect">
+                            <option value="true">Ativo</option>
+                            <option value="false">Desativado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Tag Superior</label>
+                        <input type="text" id="reqBannerTagInput" required>
+                    </div>
+                </div>
+
+                <label>Título</label>
+                <input type="text" id="reqBannerTitleInput" required>
+
+                <label>Descrição</label>
+                <input type="text" id="reqBannerDescInput" required>
+
+                <label>Exemplos (um por linha)</label>
+                <textarea id="reqBannerExamplesInput" rows="4" required></textarea>
+
+                <div class="two-cols">
+                    <div>
+                        <label>Texto do Botão</label>
+                        <input type="text" id="reqBannerBtnTextInput" required>
+                    </div>
+                    <div>
+                        <label>Destino do Botão (ex: #orcamento)</label>
+                        <input type="text" id="reqBannerBtnLinkInput" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Guardar Banner de Solicitação</button>
+            </form>
+        </section>
+
+        <!-- ABA 8: PROJETOS EM GRANDE -->
         <section class="tab-panel" id="panel-projetos">
-            <h2>Aba Única — Projetos em Grande</h2>
-            <p class="panel-sub">Selecione uma imagem ou vídeo da galeria do telemóvel para mostrar exemplos de projetos já feitos.</p>
+            <h2>Projetos em Grande</h2>
+            <p class="panel-sub">Adicione exemplos de projetos ou canais em imagem ou vídeo para mostrar na nuvem.</p>
 
             <form id="addProjectForm" class="admin-form box-card">
                 <h3>Adicionar Exemplo de Projeto</h3>
@@ -215,27 +353,27 @@
             <div id="projectsAdminList" class="cards-stack"></div>
         </section>
 
-        <!-- ABA 7: ORÇAMENTO (TAREFAS / SERVIÇOS DO SITE) -->
+        <!-- ABA 9: ORÇAMENTO -->
         <section class="tab-panel" id="panel-orcamento">
-            <h2>Aba Única — Orçamento</h2>
-            <p class="panel-sub">Cadastre as opções de orçamento das tarefas/serviços do site para o cliente escolher e enviar detalhes.</p>
+            <h2>Orçamento e Solicitações</h2>
+            <p class="panel-sub">Cadastre as opções de serviço/orçamento disponíveis no formulário de pedidos.</p>
 
             <form id="addBudgetForm" class="admin-form box-card">
-                <h3>Nova Opção de Orçamento</h3>
+                <h3>Nova Opção de Orçamento / Serviço</h3>
 
                 <div class="two-cols">
                     <div>
-                        <label>Nome da Tarefa / Orçamento</label>
-                        <input type="text" id="newBudTitle" placeholder="Ex: Orçamento de Loja Virtual" required>
+                        <label>Nome da Tarefa / Serviço</label>
+                        <input type="text" id="newBudTitle" placeholder="Ex: Desenvolvimento de Loja Virtual" required>
                     </div>
                     <div>
                         <label>Referência / Valor Estimado</label>
-                        <input type="text" id="newBudPrice" placeholder="Ex: A partir de 75.000 Kz" required>
+                        <input type="text" id="newBudPrice" placeholder="Ex: Sob consulta" required>
                     </div>
                 </div>
 
-                <label>O que está incluído / Detalhes</label>
-                <textarea id="newBudDetails" rows="2" placeholder="Descreva os itens ou etapas desta tarefa..." required></textarea>
+                <label>Detalhes</label>
+                <textarea id="newBudDetails" rows="2" placeholder="Descreva os itens ou etapas..." required></textarea>
 
                 <button type="submit" class="btn-primary">Adicionar Orçamento</button>
             </form>
@@ -243,9 +381,9 @@
             <div id="budgetsAdminList" class="cards-stack"></div>
         </section>
 
-        <!-- ABA 8: SOBRE -->
+        <!-- ABA 10: SOBRE -->
         <section class="tab-panel" id="panel-sobre">
-            <h2>Aba Única — Sobre</h2>
+            <h2>Sobre</h2>
             <form id="formAbout" class="admin-form">
                 <label>Título Superior</label>
                 <input type="text" id="aboutTopInput" required>
@@ -275,9 +413,9 @@
             </form>
         </section>
 
-        <!-- ABA 9: CONTACTO -->
+        <!-- ABA 11: CONTACTO -->
         <section class="tab-panel" id="panel-contacto">
-            <h2>Aba Única — Contacto</h2>
+            <h2>Contacto</h2>
             <form id="formContact" class="admin-form">
                 <label>Título de Contacto</label>
                 <input type="text" id="contactTitleInput" required>
@@ -292,23 +430,23 @@
             </form>
         </section>
 
-        <!-- ABA 10: PEDIDOS -->
+        <!-- ABA 12: PEDIDOS -->
         <section class="tab-panel" id="panel-pedidos">
-            <h2>Aba Única — Pedidos e Orçamentos Recebidos</h2>
-            <p class="panel-sub">Acompanhe e actualize o estado dos pedidos e orçamentos enviados.</p>
+            <h2>Pedidos e Solicitações Recebidas</h2>
+            <p class="panel-sub">Acompanhe e atualize o estado dos pedidos enviados na nuvem.</p>
             <div id="adminOrdersList" class="cards-stack"></div>
         </section>
 
-        <!-- ABA 11: CLIENTES -->
+        <!-- ABA 13: CLIENTES -->
         <section class="tab-panel" id="panel-clientes">
-            <h2>Aba Única — Clientes</h2>
+            <h2>Clientes</h2>
             <p class="panel-sub">Lista de clientes registados na plataforma.</p>
             <div id="adminClientsList" class="cards-stack"></div>
         </section>
 
-        <!-- ABA 12: CONTA ADMIN -->
+        <!-- ABA 14: CONTA ADMIN -->
         <section class="tab-panel" id="panel-conta">
-            <h2>Aba Única — Conta Admin</h2>
+            <h2>Conta Admin</h2>
             <form id="formAdminCreds" class="admin-form">
                 <label>E-mail Admin</label>
                 <input type="email" id="secAdminEmail" required>
@@ -316,7 +454,7 @@
                 <label>Senha Admin</label>
                 <input type="password" id="secAdminPass" minlength="4" required>
 
-                <button type="submit" class="btn-primary">Actualizar Credenciais</button>
+                <button type="submit" class="btn-primary">Atualizar Credenciais</button>
             </form>
         </section>
 
@@ -324,10 +462,8 @@
 </div>
 
 <div class="toast" id="adminToast"></div>
-  
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-client.js"></script>
-  
 <script src="admin.js"></script>
 </body>
 </html>
